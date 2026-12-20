@@ -2,7 +2,7 @@
 
 12月 YOKOZE Atlas ハッカソン by MORIGAWA の成果物です。
 
-👉 **ウェブマップ：https://furuhashilab.github.io/Hackathon_Oct_FukaOkamura/yokoze-vegetation/**
+👉 **ウェブマップ：https://furuhashilab.github.io/Hackathon_Dec_FukaOkamura/**
 
 ---
 
@@ -60,7 +60,7 @@
 ルールは [YOKOZE Atlas 2026](https://github.com/furuhashilab/YOKOZEatlas2026) のデータ形式の方針（[Issue #16](https://github.com/furuhashilab/YOKOZEatlas2026/issues/16)）に合わせています。ファイル名は `YOKOZEatlas2026_<分類>_<データ名>_v<版>_<作成者イニシャル>` です。
 
 ```
-yokoze-vegetation/
+Hackathon_Dec_FukaOkamura/
 ├── index.html                 … ウェブマップ（MapLibre GL JS + PMTiles）
 ├── data/
 │   ├── raw/                   … RAW データ（取得したまま、加工なし）
@@ -78,15 +78,16 @@ yokoze-vegetation/
 │   │   ├── YOKOZEatlas2026_morigawa_building_v0.2.0_FO.geojson/.fgb        … 暮らしの場に使った建物
 │   │   └── YOKOZEatlas2026_morigawa_satoyama-edge-stats_v0.2.0_FO.csv     … 里山エッジの集計
 │   └── reference/             … 切り抜き・表示に使った境界データ（YOKOZE Atlas から複製）
-└── scripts/                   … 取得・加工の手順
+├── scripts/                   … 取得・加工の手順
+└── LICENSE.md                 … CC BY 4.0
 ```
 
 ### RAW データ
 
-| 項目 | 内容 |
-| --- | --- |
 **現存植生図2024**
 
+| 項目 | 内容 |
+| --- | --- |
 | データ | 現存植生図2024_関東ブロック（環境省 生物多様性センター） |
 | 入手元 | [環境ジオポータル](https://geoportal.env.go.jp/datasets/490a48eaae6d464f8feacc50ad5bf6e5)（FeatureServer `veg2024bk3`） |
 | 取得範囲 | 横瀬町境界 3km バッファの外接矩形（139.0599–139.2056E, 35.9054–36.0306N）に交差するポリゴン 2,469 件 |
@@ -131,7 +132,6 @@ yokoze-vegetation/
 GDAL（ogr2ogr）、tippecanoe、Python 3（shapely, pyproj, networkx, rasterio, mapbox-vector-tile, pillow）が必要です。
 
 ```bash
-cd yokoze-vegetation
 python3 scripts/fetch_raw.py      # RAW データ（植生図）の取得
 python3 scripts/fetch_gsi.py      # RAW データ（国土地理院の建物・道路・標高）の取得
 python3 scripts/process.py        # 流域で切り抜き・面積計算・集計
@@ -143,7 +143,7 @@ python3 scripts/edge.py           # 里山エッジ（接する線・距離帯�
 
 ## ライセンスと出典
 
-本リポジトリのウェブマップ・加工データは **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)** で公開します（リポジトリ直下の `LICENSE.md`）。利用の際は次の出典を表示してください。
+本リポジトリのウェブマップ・加工データは **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)** で公開します（[`LICENSE.md`](LICENSE.md)）。利用の際は次の出典を表示してください。
 
 - **植生データ**：環境省 生物多様性センター「現存植生図2024」（[生物多様性センターウェブサイト利用規約](https://www.biodic.go.jp/copyright/terms_of_service.html)。CC BY 4.0 と互換）を加工して作成
 - **横瀬川流域界**（`reference/YOKOZEriverWatershed.geojson`）：国土数値情報（流域界・非集水域データ）をもとに [YOKOZE Atlas 2026](https://github.com/furuhashilab/YOKOZEatlas2026) が作成したもの
